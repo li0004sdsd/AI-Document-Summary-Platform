@@ -7,8 +7,7 @@ from .models import Document
 from .serializers import (
     DocumentSerializer, DocumentDetailSerializer, DocumentUploadSerializer
 )
-from .utils import parse_pdf, get_file_size
-import os
+from .utils import parse_pdf, get_file_size, process_document_parsing
 
 
 class DocumentViewSet(viewsets.ModelViewSet):
@@ -33,23 +32,10 @@ class DocumentViewSet(viewsets.ModelViewSet):
         document = serializer.save(user=request.user)
         document.file_type = 'pdf'
         document.file_size = document.file.size
-        document.status = 'parsing'
         document.save()
 
         file_path = document.file.path
-        parse_result = parse_pdf(file_path)
-
-        if parse_result['success']:
-            document.content = parse_result['content']
-            document.page_count = parse_result['page_count']
-            document.status = 'parsed'
-        else:
-            document.status = 'failed'
-
-        if not document.title or document.title == '':
-            document.title = os.path.basename(document.file.name)
-
-        document.save()
+        document, parse_result = process_document_parsing(document, file_path)
 
         return Response(
             DocumentDetailSerializer(document, context={'request': request}).data,
@@ -75,20 +61,8 @@ class DocumentViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=['post'])
     def reparse(self, request, pk=None):
         document = self.get_object()
-        document.status = 'parsing'
-        document.save()
-
         file_path = document.file.path
-        parse_result = parse_pdf(file_path)
-
-        if parse_result['success']:
-            document.content = parse_result['content']
-            document.page_count = parse_result['page_count']
-            document.status = 'parsed'
-        else:
-            document.status = 'failed'
-
-        document.save()
+        document, parse_result = process_document_parsing(document, file_path)
 
         return Response(
             DocumentDetailSerializer(document, context={'request': request}).data
