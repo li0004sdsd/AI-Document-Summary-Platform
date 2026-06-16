@@ -1,0 +1,102 @@
+%PDF-1.4
+1 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+
+2 0 obj
+<<
+/Type /Pages
+/Kids [3 0 R]
+/Count 1
+>>
+endobj
+
+3 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [0 0 612 792]
+/Contents 4 0 R
+/Resources <<
+/Font <<
+/F1 5 0 R
+>>
+>>
+>>
+endobj
+
+4 0 obj
+<< /Length 400 >>
+stream
+BT
+/F1 24 Tf
+100 720 Td
+(AI Document Summary Platform Test) Tj
+0 -40 Td
+/F1 12 Tf
+(This is a test document for PDF parsing functionality.) Tj
+0 -30 Td
+(This document contains the following sections:) Tj
+0 -25 Td
+(1. Project Overview) Tj
+0 -25 Td
+(2. Feature Introduction) Tj
+0 -25 Td
+(3. Technical Architecture) Tj
+0 -25 Td
+(4. Usage Instructions) Tj
+0 -30 Td
+/F1 16 Tf
+(1. Project Overview) Tj
+0 -25 Td
+/F1 12 Tf
+(The AI Document Summary Platform is an AI-powered document) Tj
+0 -20 Td
+(processing platform. It helps users quickly understand and) Tj
+0 -20 Td
+(master document content, improving work efficiency.) Tj
+0 -30 Td
+/F1 16 Tf
+(2. Feature Introduction) Tj
+0 -25 Td
+/F1 12 Tf
+(- Document Upload: Supports PDF format uploads, up to 50MB.) Tj
+0 -20 Td
+(- AI Summary: Three summary modes.) Tj
+0 -20 Td
+(- Document Q&A: Intelligent Q and A based on document content.) Tj
+0 -20 Td
+(- History: Save all summary and chat records.) Tj
+0 -20 Td
+(- Membership: VIP membership for unlimited AI usage.) Tj
+ET
+endstream
+endobj
+
+5 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+endobj
+
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000109 00000 n 
+0000000219 00000 n 
+0000000692 00000 n 
+trailer
+<<
+/Size 6
+/Root 1 0 R
+>>
+startxref
+762
+%%EOF
