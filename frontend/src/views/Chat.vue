@@ -395,6 +395,8 @@ function goBack() {
 
 .message-content {
   max-width: 70%;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .message-bubble {
@@ -405,6 +407,10 @@ function goBack() {
   line-height: 1.6;
   color: #303133;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  overflow: hidden;
 }
 
 .message.user .message-bubble {
@@ -432,6 +438,75 @@ function goBack() {
 
 .message-bubble :deep(li) {
   margin: 4px 0;
+}
+
+.message-bubble :deep(pre) {
+  background: #f5f7fa;
+  border-radius: 6px;
+  padding: 12px;
+  margin: 8px 0;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.message-bubble :deep(code) {
+  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+  font-size: 13px;
+}
+
+.message-bubble :deep(p code) {
+  background: #f5f7fa;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: #e6a23c;
+}
+
+.message-bubble :deep(pre code) {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+.message-bubble :deep(blockquote) {
+  border-left: 4px solid #dcdfe6;
+  padding-left: 12px;
+  margin: 8px 0;
+  color: #909399;
+}
+
+.message-bubble :deep(table) {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.message-bubble :deep(th),
+.message-bubble :deep(td) {
+  border: 1px solid #ebeef5;
+  padding: 8px;
+  text-align: left;
+}
+
+.message-bubble :deep(th) {
+  background: #f5f7fa;
+  font-weight: 600;
+}
+
+.message-bubble :deep(a) {
+  color: #409EFF;
+  text-decoration: none;
+}
+
+.message-bubble :deep(a:hover) {
+  text-decoration: underline;
+}
+
+.message-bubble :deep(img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
 }
 
 .message-bubble.typing {
